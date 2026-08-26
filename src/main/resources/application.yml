@@ -1,0 +1,39 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: spring-ai-demo
+
+  # Spring AI 2.0 OpenAI 配置（使用扁平化配置）
+  ai:
+    openai:
+      api-key: sk-jmbdihfgsrygrdokpsocvjywbjdxxbldxcgtethviousbitz
+      base-url: https://api.siliconflow.cn/v1
+      chat:
+        model: Qwen/Qwen3.5-27B
+        max-tokens: 1000
+        temperature: 0.7
+
+# 日志配置
+logging:
+  level:
+    com.example.springai: DEBUG
+    org.springframework.ai: DEBUG
+    org.springframework.web.reactive.function.client: DEBUG
+
+# Spring Boot Actuator 配置
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus,env,loggers
+  endpoint:
+    health:
+      show-details: always
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+    tags:
+      application: ${spring.application.name}

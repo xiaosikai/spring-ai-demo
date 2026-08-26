@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spring AI 聊天演示</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 2em;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .tabs {
+            display: flex;
+            background: white;
+            border-radius: 10px 10px 0 0;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .tab {
+            flex: 1;
+            padding: 20px;
+            background: #f8f9fa;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1em;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .tab:hover {
+            background: #e9ecef;
+        }
+
+        .tab.active {
+            background: white;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .chat-container {
+            background: white;
+            border-radius: 0 0 10px 10px;
+            padding: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .chat-messages {
+            min-height: 300px;
+            max-height: 500px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            background: #f8f9fa;
+        }
+
+        .message {
+            margin-bottom: 15px;
+            padding: 12px 18px;
+            border-radius: 18px;
+            max-width: 80%;
+            word-wrap: break-word;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .message.user {
+            background: #667eea;
+            color: white;
+            margin-left: auto;
+            text-align: right;
+        }
+
+        .message.assistant {
+            background: white;
+            color: #333;
+            margin-right: auto;
+            border: 1px solid #ddd;
+        }
+
+        .message .sender {
+            font-weight: bold;
+            margin-bottom: 5px;
+            font-size: 0.9em;
+            opacity: 0.8;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .input-group input,
+        .input-group select,
+        .input-group textarea {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s ease;
+        }
+
+        .input-group input:focus,
+        .input-group select:focus,
+        .input-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .input-group textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        .button {
+            padding: 12px 30px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .button:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .button:active {
+            transform: translateY(0);
+        }
+
+        .button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            color: #667eea;
+            font-weight: 500;
+        }
+
+        .loading.active {
+            display: block;
+        }
+
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .examples {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .examples h3 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .example-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .example-button {
+            padding: 8px 16px;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: all 0.3s ease;
+        }
+
+        .example-button:hover {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .error {
+            background: #fee;
+            color: #c33;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border: 1px solid #fcc;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .api-info {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border-left: 4px solid #2196F3;
+        }
+
+        .api-info h4 {
+            margin-bottom: 10px;
+            color: #1976D2;
+        }
+
+        .api-info pre {
+            background: white;
+            padding: 10px;
+            border-radius: 4px;
+            overflow-x: auto;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🤖 Spring AI 聊天演示</h1>
+            <p>基于 Spring AI 框架的智能对话系统 - 学习与演示</p>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" data-tab="simple">💬 简单对话</button>
+            <button class="tab" data-tab="roleplay">🎭 角色扮演</button>
+            <button class="tab" data-tab="code">💻 代码解释</button>
+            <button class="tab" data-tab="translate">🌐 翻译助手</button>
+        </div>
+
+        <div class="chat-container">
+            <div class="chat-messages" id="chatMessages">
+                <div class="message assistant">
+                    <div class="sender">AI 助手</div>
+                    <div class="content">你好！我是 Spring AI 演示助手。你可以选择不同的功能体验 AI 对话，或者点击下方的示例开始体验！</div>
+                </div>
+            </div>
+
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <div>AI 正在思考中...</div>
+            </div>
+
+            <!-- 简单对话 -->
+            <div class="input-group" id="simpleInputs">
+                <input type="text" id="simpleInput" placeholder="输入你的问题..." />
+                <button class="button" onclick="sendSimpleChat()">发送</button>
+            </div>
+
+            <!-- 角色扮演 -->
+            <div class="input-group hidden" id="roleplayInputs">
+                <select id="roleSelect">
+                    <option value="teacher">👨‍🏫 老师</option>
+                    <option value="doctor">👨‍⚕️ 医生</option>
+                    <option value="programmer">💻 程序员</option>
+                    <option value="translator">🌐 翻译</option>
+                </select>
+                <input type="text" id="roleplayInput" placeholder="向该角色提问..." />
+                <button class="button" onclick="sendRoleplayChat()">提问</button>
+            </div>
+
+            <!-- 代码解释 -->
+            <div class="input-group hidden" id="codeInputs">
+                <select id="languageSelect">
+                    <option value="Java">Java</option>
+                    <option value="Python">Python</option>
+                    <option value="JavaScript">JavaScript</option>
+                    <option value="C++">C++</option>
+                    <option value="Go">Go</option>
+                </select>
+                <textarea id="codeInput" placeholder="粘贴你的代码..."></textarea>
+                <button class="button" onclick="sendCodeExplain()">解释代码</button>
+            </div>
+
+            <!-- 翻译 -->
+            <div class="input-group hidden" id="translateInputs">
+                <textarea id="translateInput" placeholder="输入要翻译的文本..."></textarea>
+                <input type="text" id="targetLanguage" placeholder="目标语言（如：英语、中文、日语）" />
+                <button class="button" onclick="sendTranslate()">翻译</button>
+            </div>
+
+            <div class="examples">
+                <h3>📝 快速示例</h3>
+                <div class="example-buttons">
+                    <button class="example-button" onclick="useExample('介绍一下 Spring AI')">介绍 Spring AI</button>
+                    <button class="example-button" onclick="useExample('什么是机器学习？')">机器学习基础</button>
+                    <button class="example-button" onclick="useExample('讲一个有趣的故事')">听故事</button>
+                    <button class="example-button" onclick="useExample('如何学习编程？')">编程建议</button>
+                    <button class="example-button" onclick="useExample('解释什么是REST API')">技术解释</button>
+                </div>
+            </div>
+
+            <div class="api-info">
+                <h4>📚 API 信息</h4>
+                <p>当前使用的基础 API: <code>POST /api/chat/simple</code></p>
+                <p>项目包含丰富的功能，详见 <code>README.md</code></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentTab = 'simple';
+
+        // 标签切换
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                // 移除所有 active 类
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.input-group').forEach(g => g.classList.add('hidden'));
+
+                // 添加 active 类到当前标签
+                this.classList.add('active');
+                currentTab = this.dataset.tab;
+
+                // 显示对应的输入组
+                const inputGroup = document.getElementById(currentTab + 'Inputs');
+                if (inputGroup) {
+                    inputGroup.classList.remove('hidden');
+                }
+            });
+        });
+
+        // 添加消息到聊天区域
+        function addMessage(content, isUser = true) {
+            const messagesDiv = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isUser ? 'user' : 'assistant'}`;
+
+            const senderDiv = document.createElement('div');
+            senderDiv.className = 'sender';
+            senderDiv.textContent = isUser ? '👤 用户' : '🤖 AI 助手';
+
+            const contentDiv = document.createElement('div');
+            contentDiv.className = 'content';
+            contentDiv.textContent = content;
+
+            messageDiv.appendChild(senderDiv);
+            messageDiv.appendChild(contentDiv);
+            messagesDiv.appendChild(messageDiv);
+
+            // 滚动到底部
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+
+        // 显示加载状态
+        function showLoading(show) {
+            const loading = document.getElementById('loading');
+            if (show) {
+                loading.classList.add('active');
+            } else {
+                loading.classList.remove('active');
+            }
+        }
+
+        // API 调用通用函数
+        async function callApi(endpoint, data) {
+            showLoading(true);
+
+            try {
+                const response = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const result = await response.text();
+                addMessage(result, false);
+
+            } catch (error) {
+                console.error('Error:', error);
+                addMessage('抱歉，发生了错误：' + error.message, false);
+            } finally {
+                showLoading(false);
+            }
+        }
+
+        // 简单对话
+        async function sendSimpleChat() {
+            const input = document.getElementById('simpleInput');
+            const message = input.value.trim();
+
+            if (!message) return;
+
+            addMessage(message, true);
+            input.value = '';
+
+            await callApi('/api/chat/simple', { message });
+        }
+
+        // 角色扮演对话
+        async function sendRoleplayChat() {
+            const role = document.getElementById('roleSelect').value;
+            const question = document.getElementById('roleplayInput').value.trim();
+
+            if (!question) return;
+
+            addMessage(`作为 ${role}，回答：${question}`, true);
+            document.getElementById('roleplayInput').value = '';
+
+            await callApi('/api/chat/roleplay', { role, question });
+        }
+
+        // 代码解释
+        async function sendCodeExplain() {
+            const code = document.getElementById('codeInput').value.trim();
+            const language = document.getElementById('languageSelect').value;
+
+            if (!code) return;
+
+            addMessage(`解释 ${language} 代码`, true);
+            document.getElementById('codeInput').value = '';
+
+            await callApi('/api/chat/code', { code, language });
+        }
+
+        // 翻译
+        async function sendTranslate() {
+            const text = document.getElementById('translateInput').value.trim();
+            const targetLanguage = document.getElementById('targetLanguage').value.trim();
+
+            if (!text || !targetLanguage) return;
+
+            addMessage(`翻译成 ${targetLanguage}：${text}`, true);
+            document.getElementById('translateInput').value = '';
+            document.getElementById('targetLanguage').value = '';
+
+            await callApi('/api/chat/translate', { text, targetLanguage });
+        }
+
+        // 使用示例
+        function useExample(message) {
+            if (currentTab === 'simple') {
+                document.getElementById('simpleInput').value = message;
+            } else {
+                // 切换到简单对话标签
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                document.querySelector('[data-tab="simple"]').classList.add('active');
+
+                document.querySelectorAll('.input-group').forEach(g => g.classList.add('hidden'));
+                document.getElementById('simpleInputs').classList.remove('hidden');
+
+                currentTab = 'simple';
+                document.getElementById('simpleInput').value = message;
+            }
+        }
+
+        // 回车发送支持
+        document.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                if (currentTab === 'simple') {
+                    sendSimpleChat();
+                } else if (currentTab === 'roleplay') {
+                    sendRoleplayChat();
+                } else if (currentTab === 'translate') {
+                    sendTranslate();
+                }
+            }
+        });
+    </script>
+</body>
+</html>
