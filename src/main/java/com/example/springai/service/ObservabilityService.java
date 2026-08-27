@@ -7,6 +7,10 @@ import io.micrometer.core.instrument.Timer;
 import org.springframework.stereotype.Service;
 
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicLong;
 
 /**
@@ -130,19 +134,51 @@ public class ObservabilityService {
      * 获取当前统计数据
      */
     public java.util.Map<String, Object> getStatistics() {
-        java.util.Map<String, Object> stats = new java.util.HashMap<>();
-
-        // 从MeterRegistry获取指标
+        List<java.util.Map<String, Object>> metrics = new ArrayList<>();
         registry.getMeters().stream()
             .filter(meter -> meter.getId().getName().startsWith("ai."))
             .forEach(meter -> {
-                String name = meter.getId().getName();
-                if (meter instanceof io.micrometer.core.instrument.Counter) {
-                    double count = ((io.micrometer.core.instrument.Counter) meter).count();
-                    stats.put(name, count);
-                }
+                java.util.Map<String, Object> snapshot = new LinkedHashMap<>();
+                snapshot.put("name", meter.getId().getName());
+                snapshot.put("type", meter.getId().getType().toString().toLowerCase());
+                snapshot.put("tags", new LinkedHashMap<>(meter.getId().getTags().stream()
+                    .collect(java.util.stream.Collectors.toMap(
+                        io.micrometer.core.instrument.Tag::getKey,
+                        io.micrometer.core.instrument.Tag::getValue,
+                        (left, right) -> left,
+                        LinkedHashMap::new
+                    ))));
+                snapshot.put("value", readMeter(meter));
+                metrics.add(snapshot);
             });
 
+        java.util.Map<String, Object> stats = new LinkedHashMap<>();
+        stats.put("metricCount", metrics.size());
+        stats.put("metrics", metrics);
         return stats;
+    }
+
+    private Object readMeter(io.micrometer.core.instrument.Meter meter) {
+        if (meter instanceof Counter counter) {
+            return counter.count();
+        }
+        if (meter instanceof Timer timer) {
+            return java.util.Map.of(
+                "count", timer.count(),
+                "meanMs", timer.mean(TimeUnit.MILLISECONDS),
+                "totalMs", timer.totalTime(TimeUnit.MILLISECONDS)
+            );
+        }
+        if (meter instanceof Gauge gauge) {
+            return gauge.value();
+        }
+        if (meter instanceof io.micrometer.core.instrument.DistributionSummary summary) {
+            return java.util.Map.of(
+                "count", summary.count(),
+                "mean", summary.mean(),
+                "max", summary.max()
+            );
+        }
+        return null;
     }
 }

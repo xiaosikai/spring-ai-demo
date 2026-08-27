@@ -8,26 +8,52 @@ spring:
   # Spring AI 2.0 OpenAI 配置（使用扁平化配置）
   ai:
     openai:
-      api-key: sk-jmbdihfgsrygrdokpsocvjywbjdxxbldxcgtethviousbitz
-      base-url: https://api.siliconflow.cn/v1
+      api-key: ${OPENAI_API_KEY}
+      base-url: ${SPRING_AI_OPENAI_BASE_URL:https://api.siliconflow.cn/v1}
       chat:
-        model: Qwen/Qwen3.5-27B
-        max-tokens: 1000
+        model: ${SPRING_AI_OPENAI_CHAT_MODEL:Qwen/Qwen3.5-27B}
+        system-prompt: |
+          你是一个友好、可靠、专业的中文 AI 助手。
+          默认使用简体中文回答；如果用户明确要求使用其他语言，则遵循用户要求。
+          回答要直接、准确、结构清晰，避免无关寒暄和重复内容。
+          对不确定的信息要明确说明，不要编造事实。
+          涉及代码时给出可运行的示例，并简要说明关键步骤。
+        extra-body:
+          "[enable_thinking]": false
+          "[thinking_budget]": 512
+        max-tokens: 8000
         temperature: 0.7
+      embedding:
+        model: ${SPRING_AI_OPENAI_EMBEDDING_MODEL:BAAI/bge-m3}
+      image:
+        model: ${SPRING_AI_OPENAI_IMAGE_MODEL:Kwai-Kolors/Kolors}
+        size: 1024x1024
+      audio:
+        speech:
+          model: ${SPRING_AI_OPENAI_AUDIO_SPEECH_MODEL:FunAudioLLM/CosyVoice2-0.5B}
+          voice: ${SPRING_AI_OPENAI_AUDIO_SPEECH_VOICE:FunAudioLLM/CosyVoice2-0.5B:alex}
+        transcription:
+          model: ${SPRING_AI_OPENAI_AUDIO_TRANSCRIPTION_MODEL:FunAudioLLM/SenseVoiceSmall}
+      moderation:
+        model: ${SPRING_AI_OPENAI_MODERATION_MODEL:text-moderation-latest}
+
+app:
+  ai:
+    vision-model: ${APP_AI_VISION_MODEL:Qwen/Qwen3.5-27B}
 
 # 日志配置
 logging:
   level:
-    com.example.springai: DEBUG
-    org.springframework.ai: DEBUG
-    org.springframework.web.reactive.function.client: DEBUG
+    com.example.springai: ${LOGGING_LEVEL_APP:DEBUG}
+    org.springframework.ai: ${LOGGING_LEVEL_SPRING_AI:DEBUG}
+    org.springframework.web.reactive.function.client: ${LOGGING_LEVEL_SPRING_AI:DEBUG}
 
 # Spring Boot Actuator 配置
 management:
   endpoints:
     web:
       exposure:
-        include: health,info,metrics,prometheus,env,loggers
+        include: health,info,metrics,prometheus
   endpoint:
     health:
       show-details: always

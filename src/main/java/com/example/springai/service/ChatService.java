@@ -10,6 +10,7 @@ import org.springframework.ai.chat.model.ChatModel;
 import org.springframework.ai.chat.prompt.Prompt;
 import org.springframework.ai.chat.prompt.PromptTemplate;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -37,15 +38,22 @@ public class ChatService {
     private final ChatClient chatClient;
     private final ObservabilityService observabilityService;
     private final ChatModel chatModel; // 添加底层ChatModel
+    private final String systemPrompt;
 
     /**
      * 构造函数注入依赖 - 包含可观测性服务和ChatModel
      */
     @Autowired
-    public ChatService(ChatClient chatClient, ObservabilityService observabilityService, ChatModel chatModel) {
+    public ChatService(
+        ChatClient chatClient,
+        ObservabilityService observabilityService,
+        ChatModel chatModel,
+        @Value("${spring.ai.openai.chat.system-prompt:}") String systemPrompt
+    ) {
         this.chatClient = chatClient;
         this.observabilityService = observabilityService;
         this.chatModel = chatModel;
+        this.systemPrompt = systemPrompt;
     }
 
     /**
@@ -71,19 +79,17 @@ public class ChatService {
                 // 使用ChatClient调用（和你正常项目相同的方式）
                 String response = null;
 
-                try {
-                    // 方式1: 使用ChatClient的call方法（非流式）
-                    response = chatClient.prompt()
-                        .user(userInput)
-                        .call()
-                        .content();
-
-                    System.out.println("ChatClient调用成功，响应长度: " + (response != null ? response.length() : "null"));
-
-                } catch (Exception e) {
-                    System.out.println("ChatClient调用失败: " + e.getMessage());
-                    e.printStackTrace();
+                var promptSpec = chatClient.prompt();
+                if (!systemPrompt.isBlank()) {
+                    promptSpec.system(systemPrompt);
                 }
+
+                response = promptSpec
+                    .user(userInput)
+                    .call()
+                    .content();
+
+                System.out.println("ChatClient调用成功，响应长度: " + (response != null ? response.length() : "null"));
 
                 System.out.println("最终响应内容，长度: " + (response != null ? response.length() : "null"));
                 if (response != null && !response.isEmpty()) {
@@ -115,6 +121,12 @@ public class ChatService {
                 System.err.println("=== ChatService.simpleChat 出错 (尝试 " + attempt + ") ===");
                 System.err.println("错误类型: " + e.getClass().getName());
                 System.err.println("错误信息: " + e.getMessage());
+
+                if (e.getMessage() != null && e.getMessage().startsWith("401")) {
+                    long duration = System.currentTimeMillis() - startTime;
+                    observabilityService.recordAiRequest(modelName, "simpleChat", duration, false);
+                    throw new IllegalStateException("OpenAI 兼容 API Key 无效：请重新创建 Key，并在启动应用前配置 OPENAI_API_KEY", e);
+                }
 
                 if (attempt <= maxRetries) {
                     System.err.println("等待2秒后重试...");

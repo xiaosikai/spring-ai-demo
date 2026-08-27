@@ -39,34 +39,41 @@ public class StreamingChatController {
      * @param message 用户消息
      * @return SSE 发射器，用于发送流式数据
      */
-    @PostMapping(value = "/simple", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
-    public SseEmitter streamChat(@RequestParam String message) {
-        // 创建 SSE 发射器，超时时间 30 秒
-        SseEmitter emitter = new SseEmitter(30000L);
+    @GetMapping(value = "/simple", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
+    public SseEmitter streamChat(
+        @RequestParam String message,
+        @RequestParam(defaultValue = "true") boolean enableThinking
+    ) {
+        SseEmitter emitter = new SseEmitter(300000L);
 
-        // 获取流式响应
-        Flux<String> flux = streamingChatService.streamChat(message);
+        Flux<StreamingChatService.StreamEvent> flux = streamingChatService.streamChat(message, enableThinking);
 
-        // 订阅流式数据
-        flux.subscribe(
+        var subscription = flux.subscribe(
             item -> {
                 try {
-                    // 发送每个响应片段到客户端
-                    emitter.send(SseEmitter.event().data(item));
+                    emitter.send(SseEmitter.event()
+                        .name(item.type())
+                        .data(item, MediaType.APPLICATION_JSON));
                 } catch (Exception e) {
-                    // 发送失败时完成发射器
                     emitter.completeWithError(e);
                 }
             },
             throwable -> {
-                // 发生错误时完成发射器
-                emitter.completeWithError(throwable);
+                try {
+                    emitter.send(SseEmitter.event()
+                        .name("error")
+                        .data(new StreamingChatService.StreamEvent("error", throwable.getMessage()), MediaType.APPLICATION_JSON));
+                } catch (Exception ignored) {
+                    emitter.completeWithError(throwable);
+                } finally {
+                    emitter.complete();
+                }
             },
-            () -> {
-                // 完成时关闭发射器
-                emitter.complete();
-            }
+            () -> completeEmitter(emitter)
         );
+
+        emitter.onCompletion(subscription::dispose);
+        emitter.onTimeout(subscription::dispose);
 
         return emitter;
     }
@@ -79,7 +86,18 @@ public class StreamingChatController {
      */
     @PostMapping(value = "/request", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
     public SseEmitter streamChatWithBody(@RequestBody ChatController.ChatRequest request) {
-        return streamChat(request.getMessage());
+        return streamChat(request.getMessage(), request.isEnableThinking());
+    }
+
+    private void completeEmitter(SseEmitter emitter) {
+        try {
+            emitter.send(SseEmitter.event()
+                .name("done")
+                .data(new StreamingChatService.StreamEvent("done", ""), MediaType.APPLICATION_JSON));
+        } catch (Exception ignored) {
+        } finally {
+            emitter.complete();
+        }
     }
 
     /**
@@ -114,15 +132,18 @@ public class StreamingChatController {
                     const output = document.getElementById('output');
                     output.innerHTML = '';
 
-                    // 创建 SSE 连接
+                    // 创建 SSE 连接。EventSource 使用 GET 请求
                     const eventSource = new EventSource(
-                        '/api/chat/stream/simple?message=' + encodeURIComponent(message)
+                        '/api/chat/stream/simple?message=' + encodeURIComponent(message) + '&enableThinking=true'
                     );
 
-                    // 接收每个消息片段
-                    eventSource.onmessage = (event) => {
-                        output.innerHTML += event.data;
-                    };
+                    eventSource.addEventListener('reasoning', (event) => {
+                        output.textContent += '[思考] ' + JSON.parse(event.data).content;
+                    });
+
+                    eventSource.addEventListener('answer', (event) => {
+                        output.textContent += JSON.parse(event.data).content;
+                    });
 
                     // 连接关闭时的处理
                     eventSource.onerror = () => {

@@ -35,58 +35,129 @@ public class SpringAiDemoApplication implements ApplicationRunner {
     public void run(ApplicationArguments args) {
         String port = environment.getProperty("server.port", "8080");
         String baseUrl = "http://localhost:" + port;
+        System.out.println(startupGuide(baseUrl));
+    }
 
-        System.out.println("========================================");
-        System.out.println("🚀 Spring AI 2.0 示例项目启动成功！");
-        System.out.println("========================================");
+    static String startupGuide(String baseUrl) {
+        return """
+            ========================================
+            🚀 Spring AI 2.0 示例项目启动成功！
+            ========================================
+            📚 功能与验证方式（请把 file/image/audio 换成本地文件）
 
-        System.out.println("📱 主要功能端点:");
-        System.out.println("  首页:           " + baseUrl + "/");
-        System.out.println("  简单对话:       POST " + baseUrl + "/api/chat/simple");
-        System.out.println("  流式对话:       POST " + baseUrl + "/api/chat/stream/simple");
-        System.out.println("  模板对话:       POST " + baseUrl + "/api/chat/template");
-        System.out.println("  角色扮演:       POST " + baseUrl + "/api/chat/roleplay");
+            1. 功能首页
+               端点: GET %s/
+               验证: open %s/ ，简单对话框支持粘贴图片、上传图片并发起图片问答
 
-        System.out.println("\n📊 可观测性监控端点:");
-        System.out.println("  健康检查:       GET  " + baseUrl + "/actuator/health");
-        System.out.println("  指标数据:       GET  " + baseUrl + "/actuator/metrics");
-        System.out.println("  Prometheus:     GET  " + baseUrl + "/actuator/prometheus");
-        System.out.println("  自定义监控:     GET  " + baseUrl + "/api/monitoring/stats");
+            2. 简单对话
+               端点: POST /api/chat/simple
+               验证: curl -X POST %s/api/chat/simple \\
+                 -H 'Content-Type: application/json' \\
+                 -d '{"message":"你好"}'
 
-        System.out.println("\n🔧 可观测性使用指南:");
-        System.out.println("  1. 查看AI指标统计:");
-        System.out.println("     curl " + baseUrl + "/actuator/metrics?tag=name:ai.*");
+            3. 流式对话
+               端点: GET /api/chat/stream/simple
+               验证: curl -N '%s/api/chat/stream/simple?message=你好&enableThinking=true'
 
-        System.out.println("  2. 查看请求总数:");
-        System.out.println("     curl " + baseUrl + "/actuator/metrics/ai.requests.total");
+            4. 多轮记忆
+               端点: POST /api/ai/memory
+               验证: curl -X POST %s/api/ai/memory \\
+                 -H 'Content-Type: application/json' \\
+                 -d '{"conversationId":"startup-demo","message":"我叫小明"}'
+               历史: curl %s/api/ai/memory/startup-demo
 
-        System.out.println("  3. 查看响应时间:");
-        System.out.println("     curl " + baseUrl + "/actuator/metrics/ai.response.time");
+            5. 结构化输出
+               端点: POST /api/ai/structured
+               验证: curl -X POST %s/api/ai/structured \\
+                 -H 'Content-Type: application/json' \\
+                 -d '{"topic":"Spring AI","days":3}'
 
-        System.out.println("  4. 查看Token使用:");
-        System.out.println("     curl " + baseUrl + "/actuator/metrics/ai.tokens.total");
+            6. Tool Calling
+               端点: POST /api/ai/tool
+               验证: curl -X POST %s/api/ai/tool \\
+                 -H 'Content-Type: application/json' \\
+                 -d '{"question":"今天几号？"}'
 
-        System.out.println("  5. 获取Prometheus格式指标:");
-        System.out.println("     curl " + baseUrl + "/actuator/prometheus | grep ai_");
+            7. Embedding
+               端点: POST /api/ai/embedding
+               验证: curl -X POST %s/api/ai/embedding \\
+                 -H 'Content-Type: application/json' \\
+                 -d '{"inputs":["Spring AI","向量检索"]}'
 
-        System.out.println("  6. 查看自定义统计:");
-        System.out.println("     curl " + baseUrl + "/api/monitoring/stats");
+            8. RAG
+               端点: POST /api/ai/rag
+               验证: curl -X POST %s/api/ai/rag \\
+                 -H 'Content-Type: application/json' \\
+                 -d '{"documents":["Spring AI 提供 ChatClient 抽象。"],"question":"ChatClient 是什么？","topK":1}'
 
-        System.out.println("\n📈 可观测性指标说明:");
-        System.out.println("  • ai.requests.total       - AI请求总数（按模型/操作/状态分类）");
-        System.out.println("  • ai.response.time        - AI响应时间分布");
-        System.out.println("  • ai.errors.total         - AI错误计数");
-        System.out.println("  • ai.tokens.prompt       - 输入Token统计");
-        System.out.println("  • ai.tokens.completion   - 输出Token统计");
-        System.out.println("  • ai.tokens.total        - 总Token消耗");
-        System.out.println("  • ai.model.usage          - 模型使用次数统计");
+            9. 图片理解
+               端点: POST /api/ai/vision
+               验证: curl -X POST %s/api/ai/vision \\
+                 -F 'file=@image.png' \\
+                 -F 'question=描述这张图片'
 
-        System.out.println("\n🎯 测试示例:");
-        System.out.println("  curl -X POST " + baseUrl + "/api/chat/simple \\");
-        System.out.println("    -H \"Content-Type: application/json\" \\");
-        System.out.println("    -d '{\"message\": \"你好\"}'");
+            10. 文件解析与摘要
+                端点: POST /api/ai/document
+                验证: curl -X POST %s/api/ai/document \\
+                  -F 'file=@document.pdf' \\
+                  -F 'summarize=true' \\
+                  -F 'question=总结关键内容'
 
-        System.out.println("\n📚 更多信息请参考 README.md");
-        System.out.println("========================================");
+            11. 图像生成
+                端点: POST /api/ai/image
+                验证: curl -X POST %s/api/ai/image \\
+                  -H 'Content-Type: application/json' \\
+                  -d '{"prompt":"一只学习 Spring AI 的猫"}'
+
+            12. 文本转语音
+                端点: POST /api/ai/speech
+                验证: curl -X POST %s/api/ai/speech \\
+                  -H 'Content-Type: application/json' \\
+                  -d '{"text":"你好，Spring AI"}' \\
+                  --output speech.mp3
+
+            13. 语音转文字
+                端点: POST /api/ai/transcription
+                验证: curl -X POST %s/api/ai/transcription \\
+                  -F 'file=@speech.mp3'
+
+            14. 内容审查
+                端点: POST /api/ai/moderation
+                验证: curl -X POST %s/api/ai/moderation \\
+                  -H 'Content-Type: application/json' \\
+                  -d '{"input":"安全测试文本"}'
+
+            15. 功能目录
+                端点: GET /api/ai/features
+                验证: curl %s/api/ai/features
+
+            16. 可观测性
+                指标: curl %s/api/monitoring/stats
+                健康: curl %s/actuator/health
+                Prometheus: curl %s/actuator/prometheus
+
+            ⚠️ 图片理解、文件摘要、生成类能力会消耗模型额度；请先设置 OPENAI_API_KEY。
+            📖 完整说明: README.md、docs/features.md
+            ========================================""".formatted(
+            baseUrl, baseUrl,
+            baseUrl,
+            baseUrl,
+            baseUrl, baseUrl,
+            baseUrl,
+            baseUrl,
+            baseUrl,
+            baseUrl,
+            baseUrl,
+            baseUrl,
+            baseUrl,
+            baseUrl,
+            baseUrl,
+            baseUrl,
+            baseUrl,
+            baseUrl,
+            baseUrl,
+            baseUrl,
+            baseUrl
+        );
     }
 }

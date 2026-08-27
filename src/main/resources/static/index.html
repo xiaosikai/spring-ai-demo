@@ -125,6 +125,106 @@
             opacity: 0.8;
         }
 
+        .thinking-panel {
+            margin-bottom: 10px;
+            border: 1px solid #dce0f4;
+            border-radius: 8px;
+            background: #f7f8ff;
+            color: #4b5064;
+            font-size: 0.9em;
+        }
+
+        .thinking-panel summary {
+            padding: 8px 10px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .thinking-content {
+            padding: 0 10px 10px;
+            white-space: pre-wrap;
+            line-height: 1.6;
+        }
+
+        .thinking-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            margin-bottom: 12px;
+            color: #4b5064;
+            font-weight: 500;
+        }
+
+        .thinking-toggle input {
+            width: 16px;
+            height: 16px;
+            accent-color: #667eea;
+        }
+
+        .simple-input-group {
+            display: grid;
+            gap: 10px;
+        }
+
+        .simple-input-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .attachment-button {
+            padding: 12px 16px;
+            border: 1px solid #667eea;
+            border-radius: 8px;
+            background: white;
+            color: #5568d3;
+            cursor: pointer;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        .attachment-button:hover {
+            background: #edf0ff;
+        }
+
+        .image-attachment {
+            display: none;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid #dce0f4;
+            border-radius: 8px;
+            background: #f7f8ff;
+            padding: 8px;
+        }
+
+        .image-attachment.active {
+            display: flex;
+        }
+
+        .image-attachment img {
+            width: 64px;
+            height: 64px;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+
+        .image-attachment-name {
+            flex: 1;
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            color: #4b5064;
+            font-size: 0.9em;
+        }
+
+        .remove-attachment {
+            border: none;
+            background: transparent;
+            color: #991b1b;
+            cursor: pointer;
+            font-size: 1.1em;
+        }
+
         .input-group {
             display: flex;
             gap: 10px;
@@ -276,6 +376,257 @@
             overflow-x: auto;
             margin-top: 10px;
         }
+
+        .lab {
+            background: white;
+            border-radius: 10px;
+            margin-top: 30px;
+            padding: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .lab-header {
+            margin-bottom: 22px;
+        }
+
+        .lab-header h2 {
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .lab-header p {
+            color: #666;
+        }
+
+        .lab-layout {
+            display: grid;
+            grid-template-columns: 220px minmax(0, 1fr);
+            gap: 20px;
+        }
+
+        .feature-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            align-content: start;
+        }
+
+        .feature-button {
+            padding: 11px 14px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: #f8f9fa;
+            color: #333;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.2s ease;
+        }
+
+        .feature-button:hover {
+            border-color: #667eea;
+            background: #edf0ff;
+        }
+
+        .feature-button.active {
+            background: #667eea;
+            border-color: #667eea;
+            color: white;
+            font-weight: 600;
+        }
+
+        .lab-panel {
+            display: none;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 20px;
+            background: #fafbff;
+        }
+
+        .lab-panel.active {
+            display: block;
+        }
+
+        .lab-panel h3 {
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .lab-panel p {
+            color: #666;
+            margin-bottom: 18px;
+            line-height: 1.6;
+        }
+
+        .lab-form {
+            display: grid;
+            gap: 12px;
+        }
+
+        .lab-field {
+            display: grid;
+            gap: 6px;
+        }
+
+        .lab-field label {
+            color: #4b5064;
+            font-size: 0.9em;
+            font-weight: 600;
+        }
+
+        .lab-field input,
+        .lab-field textarea,
+        .lab-field select {
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            font-size: 0.95em;
+            background: white;
+        }
+
+        .lab-field textarea {
+            min-height: 92px;
+            resize: vertical;
+        }
+
+        .lab-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 4px;
+        }
+
+        .secondary-button {
+            padding: 10px 18px;
+            border: 1px solid #667eea;
+            border-radius: 8px;
+            background: white;
+            color: #5568d3;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .secondary-button:hover {
+            background: #edf0ff;
+        }
+
+        .lab-result {
+            margin-top: 20px;
+            border-top: 1px solid #e5e7eb;
+            padding-top: 18px;
+        }
+
+        .lab-result h4 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .result-content {
+            background: #111827;
+            color: #d1d5db;
+            border-radius: 8px;
+            padding: 16px;
+            overflow-x: auto;
+            font-family: SFMono-Regular, Consolas, 'Liberation Mono', monospace;
+            font-size: 0.86em;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            word-break: break-word;
+            max-height: 420px;
+            overflow-y: auto;
+        }
+
+        .result-media {
+            display: grid;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .result-media img {
+            max-width: 100%;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+
+        .result-media audio {
+            width: 100%;
+        }
+
+        .result-media.hidden {
+            display: none;
+        }
+
+        .obs-summary {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .obs-card {
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 12px;
+            background: #f8fafc;
+        }
+
+        .obs-card strong {
+            display: block;
+            color: #5568d3;
+            font-size: 1.4em;
+            line-height: 1.4;
+        }
+
+        .obs-card span {
+            color: #667085;
+            font-size: 0.86em;
+        }
+
+        .obs-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88em;
+        }
+
+        .obs-table th,
+        .obs-table td {
+            border-bottom: 1px solid #e5e7eb;
+            padding: 8px 6px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        .obs-table th {
+            color: #4b5064;
+            background: #f8fafc;
+        }
+
+        .obs-table td:last-child {
+            white-space: nowrap;
+        }
+
+        .result-error {
+            background: #fee;
+            border: 1px solid #fcc;
+            border-radius: 8px;
+            color: #991b1b;
+            padding: 14px;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 760px) {
+            .lab-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .feature-list {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .obs-summary {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
     </style>
 </head>
 <body>
@@ -306,9 +657,24 @@
             </div>
 
             <!-- 简单对话 -->
+            <label class="thinking-toggle" for="enableThinking">
+                <input type="checkbox" id="enableThinking" checked />
+                启用思考模式（流式展示思考过程）
+            </label>
             <div class="input-group" id="simpleInputs">
-                <input type="text" id="simpleInput" placeholder="输入你的问题..." />
-                <button class="button" onclick="sendSimpleChat()">发送</button>
+                <div class="simple-input-group">
+                    <div class="image-attachment" id="imageAttachment">
+                        <img id="imageAttachmentPreview" alt="待发送图片预览" />
+                        <span class="image-attachment-name" id="imageAttachmentName"></span>
+                        <button class="remove-attachment" onclick="removeSelectedImage()" title="移除图片">✕</button>
+                    </div>
+                    <div class="simple-input-row">
+                        <input type="text" id="simpleInput" placeholder="输入问题，或直接粘贴/上传图片..." />
+                        <input id="imageFileInput" type="file" accept="image/*" hidden />
+                        <button class="attachment-button" onclick="document.getElementById('imageFileInput').click()">🖼️ 上传图片</button>
+                        <button class="button" onclick="sendSimpleChat()">发送</button>
+                    </div>
+                </div>
             </div>
 
             <!-- 角色扮演 -->
@@ -357,13 +723,257 @@
             <div class="api-info">
                 <h4>📚 API 信息</h4>
                 <p>当前使用的基础 API: <code>POST /api/chat/simple</code></p>
-                <p>项目包含丰富的功能，详见 <code>README.md</code></p>
+                <p>高级功能目录: <a href="/api/ai/features"><code>GET /api/ai/features</code></a></p>
+                <p>多轮记忆、结构化输出、Tool Calling、Embedding、RAG、图像、语音和审查的完整示例，详见 <code>docs/features.md</code></p>
             </div>
         </div>
+
+        <section class="lab">
+            <div class="lab-header">
+                <h2>🧪 Spring AI 功能实验台</h2>
+                <p>选择一个能力，填写示例参数并执行。结果区会展示原始 JSON、图片或音频，便于对照后端实现验证。</p>
+            </div>
+
+            <div class="lab-layout">
+                <nav class="feature-list" aria-label="Spring AI 高级功能">
+                    <button class="feature-button active" data-feature="memory">🧠 多轮记忆</button>
+                    <button class="feature-button" data-feature="structured">📦 结构化输出</button>
+                    <button class="feature-button" data-feature="tool">🛠️ Tool Calling</button>
+                    <button class="feature-button" data-feature="embedding">📐 Embedding</button>
+                    <button class="feature-button" data-feature="rag">📚 RAG</button>
+                    <button class="feature-button" data-feature="vision">👁️ 图片理解</button>
+                    <button class="feature-button" data-feature="document">📄 文件解析</button>
+                    <button class="feature-button" data-feature="image">🖼️ 图像生成</button>
+                    <button class="feature-button" data-feature="speech">🔊 文本转语音</button>
+                        <button class="feature-button" data-feature="transcription">🎙️ 语音转文字</button>
+                        <button class="feature-button" data-feature="moderation">🛡️ 内容审查</button>
+                        <button class="feature-button" data-feature="observability">📊 可观测性</button>
+                </nav>
+
+                <div>
+                    <section class="lab-panel active" id="memoryPanel">
+                        <h3>多轮记忆</h3>
+                        <p>同一个 conversationId 会共享最近 20 条消息。先告诉模型一个昵称，再追问验证上下文能力。</p>
+                        <div class="lab-form">
+                            <div class="lab-field">
+                                <label for="memoryConversationId">conversationId</label>
+                                <input id="memoryConversationId" value="web-demo" />
+                            </div>
+                            <div class="lab-field">
+                                <label for="memoryMessage">message</label>
+                                <textarea id="memoryMessage">我叫小明，正在学习 Spring AI。</textarea>
+                            </div>
+                            <div class="lab-actions">
+                                <button class="button" onclick="sendMemory()">发送并记忆</button>
+                                <button class="secondary-button" onclick="loadMemoryHistory()">查看历史</button>
+                                <button class="secondary-button" onclick="clearMemoryHistory()">清空会话</button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="lab-panel" id="visionPanel">
+                        <h3>图片理解 / 图片问答</h3>
+                        <p>上传图片并提问，后端会把图片作为 UserMessage 的 Media 交给视觉模型。支持 png、jpg、webp 等服务商允许的格式。</p>
+                        <div class="lab-form">
+                            <div class="lab-field">
+                                <label for="visionFile">file</label>
+                                <input id="visionFile" type="file" accept="image/*" />
+                            </div>
+                            <div class="lab-field">
+                                <label for="visionQuestion">question</label>
+                                <input id="visionQuestion" value="请描述这张图片的关键内容。" />
+                            </div>
+                            <div class="lab-actions">
+                                <button class="button" onclick="sendVision()">分析图片</button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="lab-panel" id="documentPanel">
+                        <h3>文档解析与摘要</h3>
+                        <p>使用 Spring AI TikaDocumentReader 解析 PDF、Office、HTML、文本等文件；可仅提取内容，也可以基于文档向模型提问。</p>
+                        <div class="lab-form">
+                            <div class="lab-field">
+                                <label for="documentFile">file</label>
+                                <input id="documentFile" type="file" accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.html,.htm,.txt,.md,.csv" />
+                            </div>
+                            <div class="lab-field">
+                                <label for="documentQuestion">question</label>
+                                <input id="documentQuestion" value="请用中文简洁总结这份文档。" />
+                            </div>
+                            <div class="lab-field">
+                                <label for="documentSummarize">summarize</label>
+                                <select id="documentSummarize">
+                                    <option value="true">基于文档调用模型回答</option>
+                                    <option value="false">仅提取文本和元数据</option>
+                                </select>
+                            </div>
+                            <div class="lab-actions">
+                                <button class="button" onclick="sendDocument()">解析文件</button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="lab-panel" id="structuredPanel">
+                        <h3>结构化输出</h3>
+                        <p>将自然语言转换为 StudyPlan Java 对象，验证 <code>entity(Class)</code> 的 JSON 反序列化。</p>
+                        <div class="lab-form">
+                            <div class="lab-field">
+                                <label for="structuredTopic">topic</label>
+                                <input id="structuredTopic" value="Spring AI" />
+                            </div>
+                            <div class="lab-field">
+                                <label for="structuredDays">days</label>
+                                <input id="structuredDays" type="number" min="1" max="30" value="3" />
+                            </div>
+                            <div class="lab-actions">
+                                <button class="button" onclick="sendStructured()">生成学习计划</button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="lab-panel" id="toolPanel">
+                        <h3>Tool Calling</h3>
+                        <p>模型可调用服务端的日期与复利工具。观察返回内容中是否说明工具和参数。</p>
+                        <div class="lab-form">
+                            <div class="lab-field">
+                                <label for="toolQuestion">question</label>
+                                <textarea id="toolQuestion">今天几号？另外计算 10000 元本金、5% 年利率、3 年复利终值。</textarea>
+                            </div>
+                            <div class="lab-actions">
+                                <button class="button" onclick="sendTool()">调用工具</button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="lab-panel" id="embeddingPanel">
+                        <h3>Embedding</h3>
+                        <p>每行一个文本。接口返回输入顺序和向量维度，不直接展示高维向量。</p>
+                        <div class="lab-form">
+                            <div class="lab-field">
+                                <label for="embeddingInputs">inputs（每行一条）</label>
+                                <textarea id="embeddingInputs">Spring AI 是什么？
+今天天气很好
+ChatClient 用于组织聊天请求</textarea>
+                            </div>
+                            <div class="lab-actions">
+                                <button class="button" onclick="sendEmbedding()">生成向量信息</button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="lab-panel" id="ragPanel">
+                        <h3>RAG 检索增强生成</h3>
+                        <p>先写入知识文本，再按余弦相似度检索 Top-K，并把原文注入提示词回答问题。</p>
+                        <div class="lab-form">
+                            <div class="lab-field">
+                                <label for="ragDocuments">documents（每行一篇短文档）</label>
+                                <textarea id="ragDocuments">Spring AI 提供 ChatClient、ChatModel、EmbeddingModel 等模型抽象。
+Spring Boot 用于创建独立运行的 Java 服务。
+余弦相似度用于比较向量方向。</textarea>
+                            </div>
+                            <div class="lab-field">
+                                <label for="ragQuestion">question</label>
+                                <input id="ragQuestion" value="ChatClient 有什么作用？" />
+                            </div>
+                            <div class="lab-field">
+                                <label for="ragTopK">topK</label>
+                                <input id="ragTopK" type="number" min="1" max="10" value="1" />
+                            </div>
+                            <div class="lab-actions">
+                                <button class="button" onclick="sendRag()">写入并检索</button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="lab-panel" id="imagePanel">
+                        <h3>图像生成</h3>
+                        <p>调用 ImageModel。如果服务商返回 URL 会直接显示图片；返回 Base64 时会转为内联图片。</p>
+                        <div class="lab-form">
+                            <div class="lab-field">
+                                <label for="imagePrompt">prompt</label>
+                                <textarea id="imagePrompt">一只正在阅读 Spring 文档的卡通猫，明亮简洁的插画风格</textarea>
+                            </div>
+                            <div class="lab-actions">
+                                <button class="button" onclick="sendImage()">生成图片</button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="lab-panel" id="speechPanel">
+                        <h3>文本转语音</h3>
+                        <p>调用 TextToSpeechModel，响应为 audio/mpeg 字节流，页面会提供播放器。</p>
+                        <div class="lab-form">
+                            <div class="lab-field">
+                                <label for="speechText">text</label>
+                                <textarea id="speechText">你好，欢迎学习 Spring AI 功能实验台。</textarea>
+                            </div>
+                            <div class="lab-actions">
+                                <button class="button" onclick="sendSpeech()">生成语音</button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="lab-panel" id="transcriptionPanel">
+                        <h3>语音转文字</h3>
+                        <p>上传音频文件调用 TranscriptionModel。可以先在文本转语音中生成 mp3，再下载后上传验证。</p>
+                        <div class="lab-form">
+                            <div class="lab-field">
+                                <label for="transcriptionFile">file</label>
+                                <input id="transcriptionFile" type="file" accept="audio/*" />
+                            </div>
+                            <div class="lab-actions">
+                                <button class="button" onclick="sendTranscription()">转写音频</button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="lab-panel" id="moderationPanel">
+                        <h3>内容审查</h3>
+                        <p>调用 ModerationModel，返回是否违规、分类和分数。请输入安全的测试文本。</p>
+                        <div class="lab-form">
+                            <div class="lab-field">
+                                <label for="moderationInput">input</label>
+                                <textarea id="moderationInput">这是一段用于测试内容审查接口的安全文本。</textarea>
+                            </div>
+                            <div class="lab-actions">
+                                <button class="button" onclick="sendModeration()">审查文本</button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="lab-panel" id="observabilityPanel">
+                        <h3>AI 可观测性</h3>
+                        <p>展示 Micrometer 中的 AI 请求、错误、耗时和模型指标；Prometheus 原始数据仍在 <code>/actuator/prometheus</code>。</p>
+                        <div class="obs-summary" id="obsCards"></div>
+                        <table class="obs-table">
+                            <thead>
+                                <tr><th>指标</th><th>类型</th><th>标签</th><th>值</th></tr>
+                            </thead>
+                            <tbody id="obsMetrics"></tbody>
+                        </table>
+                        <div class="lab-actions" style="margin-top:12px;">
+                            <button class="button" onclick="loadObservability()">刷新指标</button>
+                            <a class="secondary-button" href="/actuator/prometheus" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block;">查看 Prometheus</a>
+                        </div>
+                    </section>
+
+                    <div class="lab-result">
+                        <h4 id="labResultTitle">执行结果</h4>
+                        <div class="result-media hidden" id="labResultMedia"></div>
+                        <pre class="result-content" id="labResultContent">等待执行...</pre>
+                    </div>
+                </div>
+            </div>
+        </section>
     </div>
 
     <script>
         let currentTab = 'simple';
+        let activeEventSource = null;
+        let streamCompleted = false;
+        let pendingImageFile = null;
+        let pendingImageDataUrl = null;
 
         // 标签切换
         document.querySelectorAll('.tab').forEach(tab => {
@@ -406,6 +1016,75 @@
             messagesDiv.scrollTop = messagesDiv.scrollHeight;
         }
 
+        function addUserImageMessage(imageDataUrl, caption) {
+            const messagesDiv = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message user';
+
+            const senderDiv = document.createElement('div');
+            senderDiv.className = 'sender';
+            senderDiv.textContent = '👤 用户';
+
+            const image = document.createElement('img');
+            image.src = imageDataUrl;
+            image.alt = caption;
+            image.style.maxWidth = '100%';
+            image.style.borderRadius = '8px';
+            image.style.marginBottom = '8px';
+
+            const contentDiv = document.createElement('div');
+            contentDiv.className = 'content';
+            contentDiv.textContent = caption;
+
+            messageDiv.append(senderDiv, image, contentDiv);
+            messagesDiv.appendChild(messageDiv);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+
+        function closeActiveEventSource() {
+            if (activeEventSource) {
+                activeEventSource.close();
+                activeEventSource = null;
+            }
+        }
+
+        function scrollMessagesToBottom() {
+            const messagesDiv = document.getElementById('chatMessages');
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+
+        function addStreamingAssistantMessage() {
+            const messagesDiv = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message assistant';
+
+            const senderDiv = document.createElement('div');
+            senderDiv.className = 'sender';
+            senderDiv.textContent = '🤖 AI 助手';
+
+            const thinkingPanel = document.createElement('details');
+            thinkingPanel.className = 'thinking-panel';
+            thinkingPanel.open = true;
+            thinkingPanel.hidden = true;
+
+            const thinkingTitle = document.createElement('summary');
+            thinkingTitle.textContent = '思考过程';
+            const thinkingContent = document.createElement('div');
+            thinkingContent.className = 'thinking-content';
+
+            const answerDiv = document.createElement('div');
+            answerDiv.className = 'content';
+
+            thinkingPanel.appendChild(thinkingTitle);
+            thinkingPanel.appendChild(thinkingContent);
+            messageDiv.appendChild(senderDiv);
+            messageDiv.appendChild(thinkingPanel);
+            messageDiv.appendChild(answerDiv);
+            messagesDiv.appendChild(messageDiv);
+
+            return { thinkingPanel, thinkingContent, answerDiv };
+        }
+
         // 显示加载状态
         function showLoading(show) {
             const loading = document.getElementById('loading');
@@ -444,17 +1123,123 @@
             }
         }
 
-        // 简单对话
+        function setPendingImage(file) {
+            if (!file || !file.type.startsWith('image/')) {
+                addMessage('请选择图片文件（png、jpg、webp 等）。', false);
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = () => {
+                pendingImageFile = file;
+                pendingImageDataUrl = reader.result;
+                document.getElementById('imageAttachmentPreview').src = pendingImageDataUrl;
+                document.getElementById('imageAttachmentName').textContent = file.name || '剪贴板图片';
+                document.getElementById('imageAttachment').classList.add('active');
+            };
+            reader.onerror = () => addMessage('读取图片失败，请重新复制或选择文件。', false);
+            reader.readAsDataURL(file);
+        }
+
+        function removeSelectedImage() {
+            pendingImageFile = null;
+            pendingImageDataUrl = null;
+            document.getElementById('imageAttachmentPreview').removeAttribute('src');
+            document.getElementById('imageAttachmentName').textContent = '';
+            document.getElementById('imageAttachment').classList.remove('active');
+            document.getElementById('imageFileInput').value = '';
+        }
+
+        async function callVisionApi(file, question) {
+            showLoading(true);
+            try {
+                const formData = new FormData();
+                formData.append('file', file);
+                formData.append('question', question);
+
+                const response = await fetch('/api/ai/vision', {
+                    method: 'POST',
+                    body: formData
+                });
+                const result = await response.json().catch(() => null);
+                if (!response.ok) {
+                    throw new Error(result?.message || `HTTP error! status: ${response.status}`);
+                }
+                addMessage(result?.answer || '[模型未返回内容]', false);
+            } catch (error) {
+                console.error('图片理解失败:', error);
+                addMessage('图片理解失败：' + error.message, false);
+            } finally {
+                showLoading(false);
+            }
+        }
+
+        // 简单对话：有图片时走多模态接口，否则走流式文本接口
         async function sendSimpleChat() {
             const input = document.getElementById('simpleInput');
             const message = input.value.trim();
 
+            if (pendingImageFile) {
+                const question = message || '请描述这张图片的关键内容。';
+                const imageFile = pendingImageFile;
+                const imageDataUrl = pendingImageDataUrl;
+                closeActiveEventSource();
+                addUserImageMessage(imageDataUrl, question);
+                input.value = '';
+                removeSelectedImage();
+                await callVisionApi(imageFile, question);
+                return;
+            }
+
             if (!message) return;
 
+            closeActiveEventSource();
             addMessage(message, true);
             input.value = '';
+            const enableThinking = document.getElementById('enableThinking').checked;
+            const streamingMessage = addStreamingAssistantMessage();
+            showLoading(true);
+            streamCompleted = false;
 
-            await callApi('/api/chat/simple', { message });
+            const params = new URLSearchParams({
+                message,
+                enableThinking: String(enableThinking)
+            });
+            activeEventSource = new EventSource(`/api/chat/stream/simple?${params}`);
+
+            activeEventSource.addEventListener('reasoning', event => {
+                streamingMessage.thinkingPanel.hidden = false;
+                streamingMessage.thinkingContent.textContent += JSON.parse(event.data).content;
+                scrollMessagesToBottom();
+            });
+
+            activeEventSource.addEventListener('answer', event => {
+                streamingMessage.answerDiv.textContent += JSON.parse(event.data).content;
+                scrollMessagesToBottom();
+            });
+
+            activeEventSource.addEventListener('error', event => {
+                if (!streamCompleted && event.data) {
+                    streamingMessage.answerDiv.textContent += `\n${JSON.parse(event.data).content}`;
+                }
+            });
+
+            activeEventSource.addEventListener('done', () => {
+                streamCompleted = true;
+                if (!streamingMessage.answerDiv.textContent) {
+                    streamingMessage.answerDiv.textContent = '[模型未返回内容]';
+                }
+                closeActiveEventSource();
+                showLoading(false);
+            });
+
+            activeEventSource.onerror = () => {
+                if (!streamCompleted) {
+                    streamingMessage.answerDiv.textContent += '\n[连接中断或调用失败]';
+                    showLoading(false);
+                }
+                closeActiveEventSource();
+            };
         }
 
         // 角色扮演对话
@@ -526,6 +1311,369 @@
                 }
             }
         });
+
+        document.getElementById('imageFileInput').addEventListener('change', event => {
+            if (event.target.files?.length > 0) {
+                setPendingImage(event.target.files[0]);
+            }
+        });
+
+        document.getElementById('simpleInput').addEventListener('paste', event => {
+            const imageItem = Array.from(event.clipboardData?.items || [])
+                .find(item => item.type.startsWith('image/'));
+            if (!imageItem) return;
+
+            event.preventDefault();
+            setPendingImage(imageItem.getAsFile());
+        });
+
+        // ========== Spring AI 功能实验台 ==========
+        const labResultTitle = document.getElementById('labResultTitle');
+        const labResultContent = document.getElementById('labResultContent');
+        const labResultMedia = document.getElementById('labResultMedia');
+
+        document.querySelectorAll('.feature-button').forEach(button => {
+            button.addEventListener('click', function() {
+                document.querySelectorAll('.feature-button').forEach(item => item.classList.remove('active'));
+                document.querySelectorAll('.lab-panel').forEach(panel => panel.classList.remove('active'));
+                this.classList.add('active');
+                const panelId = `${this.dataset.feature}Panel`;
+                document.getElementById(panelId).classList.add('active');
+                if (this.dataset.feature === 'observability') {
+                    loadObservability();
+                }
+            });
+        });
+
+        function resetLabResult(title, message = '请求执行中...') {
+            labResultTitle.textContent = title;
+            labResultContent.textContent = message;
+            labResultMedia.classList.add('hidden');
+            labResultMedia.replaceChildren();
+        }
+
+        function showLabData(title, data) {
+            labResultTitle.textContent = title;
+            labResultContent.textContent = JSON.stringify(data, null, 2);
+        }
+
+        function showLabError(title, error) {
+            labResultTitle.textContent = `${title}失败`;
+            labResultContent.textContent = error.message || String(error);
+        }
+
+        function setLabBusy(button, busy) {
+            if (!button) return;
+            button.disabled = busy;
+            button.style.opacity = busy ? '0.7' : '1';
+        }
+
+        async function parseLabResponse(response) {
+            const text = await response.text();
+            let data = null;
+            if (text) {
+                try {
+                    data = JSON.parse(text);
+                } catch (ignored) {
+                    data = text;
+                }
+            }
+
+            if (!response.ok) {
+                const detail = data && data.message ? data.message : text || response.statusText;
+                throw new Error(`HTTP ${response.status}: ${detail}`);
+            }
+            return data;
+        }
+
+        async function requestLab(title, endpoint, options, button) {
+            resetLabResult(title);
+            setLabBusy(button, true);
+            try {
+                const response = await fetch(endpoint, options);
+                const data = await parseLabResponse(response);
+                showLabData(`${title}成功`, data);
+                return data;
+            } catch (error) {
+                console.error(`${title}失败:`, error);
+                showLabError(title, error);
+                return null;
+            } finally {
+                setLabBusy(button, false);
+            }
+        }
+
+        function jsonOptions(data) {
+            return {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            };
+        }
+
+        async function sendMemory(button = window.event?.target) {
+            const conversationId = document.getElementById('memoryConversationId').value.trim();
+            const message = document.getElementById('memoryMessage').value.trim();
+            if (!conversationId || !message) {
+                showLabError('多轮记忆', new Error('conversationId 和 message 不能为空'));
+                return;
+            }
+            await requestLab('多轮记忆', '/api/ai/memory', jsonOptions({ conversationId, message }), button);
+        }
+
+        async function loadMemoryHistory(button = window.event?.target) {
+            const conversationId = document.getElementById('memoryConversationId').value.trim();
+            if (!conversationId) {
+                showLabError('查看记忆', new Error('conversationId 不能为空'));
+                return;
+            }
+            await requestLab('查看记忆', `/api/ai/memory/${encodeURIComponent(conversationId)}`, { method: 'GET' }, button);
+        }
+
+        async function clearMemoryHistory(button = window.event?.target) {
+            const conversationId = document.getElementById('memoryConversationId').value.trim();
+            if (!conversationId) {
+                showLabError('清空记忆', new Error('conversationId 不能为空'));
+                return;
+            }
+            await requestLab('清空记忆', `/api/ai/memory/${encodeURIComponent(conversationId)}`, { method: 'DELETE' }, button);
+        }
+
+        async function sendStructured(button = window.event?.target) {
+            const topic = document.getElementById('structuredTopic').value.trim();
+            const days = Number(document.getElementById('structuredDays').value);
+            if (!topic || !Number.isInteger(days) || days < 1) {
+                showLabError('结构化输出', new Error('请填写 topic，且 days 必须是正整数'));
+                return;
+            }
+            await requestLab('结构化输出', '/api/ai/structured', jsonOptions({ topic, days }), button);
+        }
+
+        async function sendTool(button = window.event?.target) {
+            const question = document.getElementById('toolQuestion').value.trim();
+            if (!question) {
+                showLabError('Tool Calling', new Error('question 不能为空'));
+                return;
+            }
+            await requestLab('Tool Calling', '/api/ai/tool', jsonOptions({ question }), button);
+        }
+
+        async function sendEmbedding(button = window.event?.target) {
+            const inputs = document.getElementById('embeddingInputs').value
+                .split('\n').map(item => item.trim()).filter(Boolean);
+            if (inputs.length === 0) {
+                showLabError('Embedding', new Error('请至少输入一行文本'));
+                return;
+            }
+            await requestLab('Embedding', '/api/ai/embedding', jsonOptions({ inputs }), button);
+        }
+
+        async function sendRag(button = window.event?.target) {
+            const documents = document.getElementById('ragDocuments').value
+                .split('\n').map(item => item.trim()).filter(Boolean);
+            const question = document.getElementById('ragQuestion').value.trim();
+            const topK = Number(document.getElementById('ragTopK').value);
+            if (documents.length === 0 || !question || !Number.isInteger(topK) || topK < 1) {
+                showLabError('RAG', new Error('documents、question 不能为空，topK 必须是正整数'));
+                return;
+            }
+            await requestLab('RAG', '/api/ai/rag', jsonOptions({ documents, question, topK }), button);
+        }
+
+        async function sendImage(button = window.event?.target) {
+            const prompt = document.getElementById('imagePrompt').value.trim();
+            if (!prompt) {
+                showLabError('图像生成', new Error('prompt 不能为空'));
+                return;
+            }
+
+            const result = await requestLab('图像生成', '/api/ai/image', jsonOptions({ prompt }), button);
+            if (!result) return;
+
+            const imageSource = result.url || (result.base64Image ? `data:image/png;base64,${result.base64Image}` : null);
+            if (imageSource) {
+                const image = document.createElement('img');
+                image.src = imageSource;
+                image.alt = prompt;
+                labResultMedia.replaceChildren(image);
+                labResultMedia.classList.remove('hidden');
+            }
+
+            labResultContent.textContent = JSON.stringify({
+                url: result.url || null,
+                base64ImageLength: result.base64Image ? result.base64Image.length : 0
+            }, null, 2);
+        }
+
+        async function sendSpeech(button = window.event?.target) {
+            const text = document.getElementById('speechText').value.trim();
+            if (!text) {
+                showLabError('文本转语音', new Error('text 不能为空'));
+                return;
+            }
+
+            resetLabResult('文本转语音');
+            setLabBusy(button, true);
+            try {
+                const response = await fetch('/api/ai/speech', jsonOptions({ text }));
+                if (!response.ok) {
+                    await parseLabResponse(response);
+                }
+                const blob = await response.blob();
+                const audioUrl = URL.createObjectURL(blob);
+                const audio = document.createElement('audio');
+                audio.controls = true;
+                audio.src = audioUrl;
+
+                const download = document.createElement('a');
+                download.href = audioUrl;
+                download.download = 'spring-ai-speech.mp3';
+                download.textContent = '下载 speech.mp3';
+                download.className = 'secondary-button';
+                download.style.textDecoration = 'none';
+                download.style.display = 'inline-block';
+
+                labResultMedia.replaceChildren(audio, download);
+                labResultMedia.classList.remove('hidden');
+                labResultContent.textContent = `音频生成成功：${blob.size} bytes，类型 ${blob.type || 'audio/mpeg'}`;
+            } catch (error) {
+                console.error('文本转语音失败:', error);
+                showLabError('文本转语音', error);
+            } finally {
+                setLabBusy(button, false);
+            }
+        }
+
+        async function sendTranscription(button = window.event?.target) {
+            const input = document.getElementById('transcriptionFile');
+            if (!input.files || input.files.length === 0) {
+                showLabError('语音转文字', new Error('请选择一个音频文件'));
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('file', input.files[0]);
+            await requestLab('语音转文字', '/api/ai/transcription', { method: 'POST', body: formData }, button);
+        }
+
+        async function sendModeration(button = window.event?.target) {
+            const input = document.getElementById('moderationInput').value.trim();
+            if (!input) {
+                showLabError('内容审查', new Error('input 不能为空'));
+                return;
+            }
+            await requestLab('内容审查', '/api/ai/moderation', jsonOptions({ input }), button);
+        }
+
+        async function sendVision(button = window.event?.target) {
+            const input = document.getElementById('visionFile');
+            const question = document.getElementById('visionQuestion').value.trim();
+            if (!input.files || input.files.length === 0 || !question) {
+                showLabError('图片理解', new Error('请选择图片并输入 question'));
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('file', input.files[0]);
+            formData.append('question', question);
+            await requestLab('图片理解', '/api/ai/vision', { method: 'POST', body: formData }, button);
+        }
+
+        async function sendDocument(button = window.event?.target) {
+            const input = document.getElementById('documentFile');
+            const question = document.getElementById('documentQuestion').value.trim();
+            const summarize = document.getElementById('documentSummarize').value === 'true';
+            if (!input.files || input.files.length === 0 || !question) {
+                showLabError('文件解析', new Error('请选择文件并输入 question'));
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('file', input.files[0]);
+            formData.append('question', question);
+            formData.append('summarize', String(summarize));
+            const result = await requestLab('文件解析', '/api/ai/document', { method: 'POST', body: formData }, button);
+            if (result) {
+                labResultContent.textContent = JSON.stringify({
+                    ...result,
+                    text: result.text ? `${result.text.slice(0, 1000)}${result.text.length > 1000 ? '...' : ''}` : result.text
+                }, null, 2);
+            }
+        }
+
+        async function loadObservability(button = window.event?.target) {
+            resetLabResult('可观测性', '正在加载指标...');
+            setLabBusy(button, true);
+            try {
+                const response = await fetch('/api/monitoring/stats');
+                const data = await parseLabResponse(response);
+                renderObservability(data);
+                showLabData('可观测性', data);
+            } catch (error) {
+                console.error('可观测性加载失败:', error);
+                showLabError('可观测性', error);
+            } finally {
+                setLabBusy(button, false);
+            }
+        }
+
+        function renderObservability(data) {
+            const metrics = Array.isArray(data.metrics) ? data.metrics : [];
+            const requestCount = metrics
+                .filter(metric => metric.name === 'ai.requests.total')
+                .reduce((total, metric) => total + Number(metric.value || 0), 0);
+            const errorCount = metrics
+                .filter(metric => metric.name === 'ai.errors.total')
+                .reduce((total, metric) => total + Number(metric.value || 0), 0);
+            const timers = metrics
+                .filter(metric => metric.name === 'ai.response.time')
+                .map(metric => Number(metric.value?.meanMs || 0));
+            const meanLatency = timers.length
+                ? timers.reduce((total, value) => total + value, 0) / timers.length
+                : 0;
+            const modelCount = new Set(metrics
+                .filter(metric => metric.tags?.model)
+                .map(metric => metric.tags.model)).size;
+
+            document.getElementById('obsCards').replaceChildren(
+                ...[
+                    ['请求总数', requestCount],
+                    ['错误总数', errorCount],
+                    ['平均耗时', `${meanLatency.toFixed(1)} ms`],
+                    ['模型数', modelCount]
+                ].map(([label, value]) => {
+                    const card = document.createElement('div');
+                    card.className = 'obs-card';
+                    const title = document.createElement('strong');
+                    title.textContent = value;
+                    const name = document.createElement('span');
+                    name.textContent = label;
+                    card.append(title, name);
+                    return card;
+                })
+            );
+
+            const rows = metrics.map(metric => {
+                const row = document.createElement('tr');
+                const value = typeof metric.value === 'object' && metric.value !== null
+                    ? Object.entries(metric.value).map(([key, item]) => `${key}=${item}`).join(', ')
+                    : String(metric.value ?? '-');
+                [metric.name, metric.type, JSON.stringify(metric.tags || {}), value].forEach(text => {
+                    const cell = document.createElement('td');
+                    cell.textContent = text;
+                    row.appendChild(cell);
+                });
+                return row;
+            });
+            document.getElementById('obsMetrics').replaceChildren(...rows);
+        }
+
+        setInterval(() => {
+            const activePanel = document.querySelector('.lab-panel.active');
+            if (activePanel?.id === 'observabilityPanel') {
+                loadObservability();
+            }
+        }, 5000);
     </script>
 </body>
 </html>

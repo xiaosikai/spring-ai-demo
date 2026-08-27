@@ -115,6 +115,7 @@ public class ChatController {
      */
     public static class ChatRequest {
         private String message;
+        private boolean enableThinking = true;
 
         public String getMessage() {
             return message;
@@ -122,6 +123,14 @@ public class ChatController {
 
         public void setMessage(String message) {
             this.message = message;
+        }
+
+        public boolean isEnableThinking() {
+            return enableThinking;
+        }
+
+        public void setEnableThinking(boolean enableThinking) {
+            this.enableThinking = enableThinking;
         }
     }
 
