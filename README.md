@@ -1,7 +1,8 @@
 # Spring AI 全功能学习项目
 
 基于 **Java 17、Spring Boot 4.1.1、Spring AI 2.0** 的学习型示例服务。项目把 Spring AI 常用能力拆成可独立运行的 REST 示例，配套中文文档、Web 实验台和本地化测试。
-
+![img.png](img.png)
+![img_1.png](img_1.png)
 ## 功能总览
 
 | 能力 | 端点 | 主要代码 |
